@@ -2,7 +2,7 @@
 
 **Tous ses investissements suivis au même endroit.**
 
-🚧 **En développement** · mise en ligne prévue en version gratuite · 🇫🇷 🇬🇧
+🚧 **En développement** 🇫🇷 🇬🇧
 
 ![Vue d'ensemble du patrimoine](docs/01-patrimoine.png)
 
@@ -56,7 +56,7 @@ Le module est réservé aux comptes de type trading. Il est pensé pour rester *
 ![Rapprochement des positions Saxo](docs/09-rapprochement-saxo.png)
 
 ### Administration
-- 🛠️ **Back-office d'administration maison** (à la place d'EasyAdmin) : utilisateurs, abonnements, sociétés, secteurs, cryptos, devises
+- 🛠️ **Back-office d'administration** : utilisateurs, abonnements, sociétés, secteurs, cryptos, devises
 - 📊 **Tableau de bord** : inscriptions, abonnements Premium, cours non mis à jour…
 - ⏱️ **Tâches planifiées** pilotées depuis le back-office : cours des actions et des cryptos, taux de change, snapshots du patrimoine
 
@@ -67,9 +67,9 @@ Le module est réservé aux comptes de type trading. Il est pensé pour rester *
 ## Architecture
 
 ### Récupération des cours de marché
-Des **tâches planifiées** récupèrent les cours d'environ **200 valeurs** via l'API Twelvedata, qui limite à **8 appels par minute et 800 par jour**.
-- Architecture **client / DTO / provider** (namespace `App\MarketData`), qui permet de changer de fournisseur sans toucher au métier
-- Vérification en base avant chaque appel et horaires choisis pour ménager le quota
+Des **tâches planifiées** récupèrent les cours d'environ **200 valeurs** via l'API
+- Architecture **client / DTO / provider**, qui permet de changer de fournisseur sans toucher au métier
+- Vérification en base avant chaque appel et horaires choisis
 
 ### Taux de change
 Récupération quotidienne des paires standards, avec une mise à jour en place (**upsert**) plutôt qu'un historique inutile.
@@ -77,19 +77,18 @@ Récupération quotidienne des paires standards, avec une mise à jour en place 
 ### Connexions externes
 Chaque service externe se trouve derrière une **interface**, avec des **DTOs** qui isolent les données externes du modèle interne :
 - **Courtiers** : Saxo (rapprochement des positions), puis Interactive Brokers
-- **Banque** : `BankingClientInterface`, avec `LinxoClient` comme première implémentation
 
 ### Organisation du code
-Découpage **par domaine** (`App\Account`, `App\Trading`, `App\MarketData`, `App\Banking`…) plutôt que par type technique, pour que chaque fonctionnalité reste lisible et indépendante.
+Découpage **par domaine** plutôt que par type technique, pour que chaque fonctionnalité reste lisible et indépendante.
 
 ## Stack technique
 
 - **Back-end** : PHP · Symfony · Doctrine
-- **Front-end** : Twig · Bootstrap (thème Skote) · Chart.js
+- **Front-end** : Twig · Bootstrap · Chart.js
 - **Base de données** : MySQL
 - **Environnement** : Docker
 - **Tests** : PHPUnit
-- **API externes** : Twelvedata (cours), service de taux de change, Saxo (courtier), Linxo (banque)
+- **API externes** : Twelvedata (cours), service de taux de change, Saxo, Interactive Brokers (courtier)
 
 ## Choix techniques
 
@@ -108,6 +107,6 @@ Découpage **par domaine** (`App\Account`, `App\Trading`, `App\MarketData`, `App
 - [x] Module trading : journal, setups, stratégies, gestion du risque, performance
 - [ ] Connexion aux courtiers : Saxo (en cours), puis Interactive Brokers
 - [ ] Mise en ligne de la V1 (gratuite)
-- [ ] Intégration bancaire Linxo
+- [ ] Intégration bancaire
 - [ ] Assistant IA
 - [ ] Paiement et abonnements
