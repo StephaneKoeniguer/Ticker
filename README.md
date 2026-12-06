@@ -49,7 +49,6 @@ Le module est réservé aux comptes de type trading. Il est pensé pour rester *
 - 🔌 **Connexion aux courtiers** : positions et montants récupérés automatiquement
 - 🤖 **Assistant IA** : aide à l'analyse et à la décision, intégrée au module trading
  
-![Rapprochement des positions Saxo](docs/07-rapprochement-saxo.png)
  
 ### Administration
 - 🛠️ **Back-office d'administration**
